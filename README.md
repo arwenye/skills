@@ -14,3 +14,9 @@
 - [容器环境初始化](env-init-container/SKILL.md)
 - [代码质量检查](code-guard/SKILL.md)
 - [项目约定](project-conventions/SKILL.md)
+
+## 参考来源
+
+- [mattpocock/skills](https://github.com/mattpocock/skills)
+- [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
+- [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude)
