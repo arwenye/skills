@@ -4,7 +4,7 @@
 
 ## 实验与带教
 
-- [实验规划](experiment-plan/SKILL.md) · 实验前确定量级、命题与判据，建立笔记骨架。
+- [实验规划](experiment-plan/SKILL.md) · 实验前确定命题、预测与判据，建立笔记骨架。
 - [实验笔记](experiment-notes/SKILL.md) · 实验后用证据回填，复盘预测、机制与边界。
 - [研究与工程导师](research-engineering-mentor/SKILL.md) · 在学习、设计与交付中提供带教。
 - [实验契约与验收](experiment-protocol/SKILL.md) · 记录实验配置并核查结果文件。
