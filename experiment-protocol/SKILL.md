@@ -23,7 +23,7 @@ description: "为 AI Agent 实验生成 experiment_protocol.json（实验契约�
 
 ## Step 1 — 生成 experiment_protocol.json
 
-向用户询问以下信息（没有的用 `null` 或合理默认值），然后生成文件：
+向用户询问以下信息（没有的用 `null` 或合理默认值），然后生成文件。`design.expected_cells` 是**计划产出的试次 JSON 文件总数**，已经包含每组重复次数，必须是正整数。例如 6 组参数组合各跑 5 次，填 `30`。
 
 ```json
 {
@@ -44,7 +44,7 @@ description: "为 AI Agent 实验生成 experiment_protocol.json（实验契约�
   },
   "design": {
     "trials_per_cell": 5,
-    "expected_cells": "<自变量组合数 × trials_per_cell>",
+    "expected_cells": 30,
     "max_agent_steps_per_user_turn": 6,
     "isolated_execution_per_trial": true,
     "acceptance_independent_of_hypothesis": true
@@ -98,12 +98,16 @@ done
 
 | 字段 | 核查方法 |
 |------|----------|
-| `full_matrix_complete` | 文件数 == `expected_cells` × `trials_per_cell` |
+| `full_matrix_complete` | `cells/` 下的 JSON 文件数 == `design.expected_cells`（已包含重复次数，不再乘 `trials_per_cell`） |
 | `all_trials_complete` | 每个 cell 文件里没有 `"error"` 字段（或 error 为 null） |
 | `real_provider_receipts` | cell 文件里有 `provider_calls` 且非空 |
 | `credential_scan_passed` | `grep -r "sk-\|api_key\|SECRET" cells/` 无命中 |
 
 ---
+
+验收时运行 `python3 <本 Skill 目录>/scripts/check_trial_count.py experiment_protocol.json cells`。退出码为 `0` 才将 `full_matrix_complete` 设为 `true`；少于或多于预期均不通过。此检查只核对文件数，不校验试次内容或身份。
+
+回归测试（在 Skills 仓库根目录运行）：`python3 -m unittest discover -s experiment-protocol/tests`。
 
 ## Step 3 — 校验已有 manifest（可选）
 
